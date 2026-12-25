@@ -1,10 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Paul Gikonda — Organic &amp; Medicinal Chemist</title>
-<meta name="description" content="Organic and medicinal chemist. Antimalarial drug discovery, pharmaceutical analysis and ICH method validation. Mount Kenya University.">
+<meta name="description" content="PhD organic and medicinal chemist. Antimalarial drug discovery, pharmaceutical analysis, ICH method validation, and chemistry domain expertise for AI evaluation.">
+<meta name="color-scheme" content="dark light">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/400.css">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-sans@5/500.css">
@@ -14,165 +15,193 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/ibm-plex-mono@5/500.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
+
+:root[data-theme="dark"]{
+--bg:#0f1a28; --bg2:#13202f; --surface:#162434; --raise:#1b2b3d;
+--line:#243547; --line2:#1c2a3a;
+--text:#a6b8cc; --dim:#7d91a8; --head:#eef4fa;
+--accent:#5aa2e8; --accent-soft:rgba(90,162,232,.13);
+--ochre:#d2a04a;
+--shadow:0 10px 34px rgba(0,0,0,.38);
+}
+:root[data-theme="light"]{
+--bg:#eff2f5; --bg2:#e8edf2; --surface:#fff; --raise:#fff;
+--line:#cdd6e0; --line2:#e2e8ee;
+--text:#43576e; --dim:#677c93; --head:#0a1726;
+--accent:#12407f; --accent-soft:rgba(18,64,127,.08);
+--ochre:#9c6407;
+--shadow:0 10px 30px rgba(16,32,58,.1);
+}
 :root{
---paper:#eff2f5; --surface:#fff; --ink:#0a1726; --ink2:#2e4258; --mute:#566a82;
---rule:#cdd6e0; --rule2:#e2e8ee; --blue:#12407f; --ochre:#9c6407;
 --sans:'IBM Plex Sans',ui-sans-serif,-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
 --mono:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;
 --gut:clamp(20px,5vw,72px);
 }
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink2);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
-h1,h2,h3{color:var(--ink);font-weight:600;line-height:1.12;letter-spacing:-.021em}
-a{color:var(--blue);text-decoration:none}
+body{font-family:var(--sans);background:var(--bg);color:var(--text);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+h1,h2,h3,h4{color:var(--head);font-weight:600;line-height:1.14;letter-spacing:-.021em}
+a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline;text-underline-offset:3px}
-:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 img{max-width:100%;display:block}
+.shell{max-width:1180px;margin:0 auto;padding-left:var(--gut);padding-right:var(--gut)}
 
-.shell{max-width:1180px;margin:0 auto;padding:0 var(--gut)}
+/* ===== masthead ===== */
+.mast{position:sticky;top:0;z-index:40;background:var(--bg2);border-bottom:1px solid var(--line2)}
+.mast .shell{display:flex;align-items:center;gap:18px;height:62px}
+.sig{font-weight:600;color:var(--head);font-size:1rem;letter-spacing:-.018em;white-space:nowrap;margin-right:auto}
+.mnav{display:flex;gap:4px;align-items:center;overflow-x:auto;scrollbar-width:none}
+.mnav::-webkit-scrollbar{display:none}
+.mnav a{color:var(--dim);font-size:.855rem;font-weight:500;white-space:nowrap;padding:7px 12px;border-radius:7px;transition:color .16s,background .16s}
+.mnav a:hover{color:var(--head);background:var(--accent-soft);text-decoration:none}
+.mnav a.on{color:var(--head);background:var(--raise)}
+.tog{flex-shrink:0;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--head);cursor:pointer;display:grid;place-items:center;transition:border-color .16s,transform .16s}
+.tog:hover{border-color:var(--accent);transform:rotate(18deg)}
+.tog svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+:root[data-theme="light"] .moon,:root[data-theme="dark"] .sun{display:none}
 
-/* ---- axis: a chart axis running down the page ---- */
-.axis{position:fixed;left:calc((100vw - 1180px)/2 + 16px);top:0;bottom:0;width:1px;background:var(--rule);z-index:5;display:none}
-.axis b{position:absolute;left:0;width:11px;height:1px;background:var(--rule);transition:background .25s,width .25s}
-.axis b.on{background:var(--blue);width:19px}
-@media(min-width:1290px){.axis{display:block}}
-
-/* ---- masthead ---- */
-.mast{position:sticky;top:0;z-index:20;background:rgba(239,242,245,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule2)}
-.mast .shell{display:flex;align-items:center;justify-content:space-between;height:60px;gap:20px}
-.sig{font-weight:600;color:var(--ink);font-size:.98rem;letter-spacing:-.015em;white-space:nowrap}
-.mnav{display:flex;gap:26px}
-@media(max-width:600px){.mnav{gap:17px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}.mnav::-webkit-scrollbar{display:none}.mnav a{font-size:.83rem;white-space:nowrap}}
-@media(max-width:400px){.mnav a:nth-child(4){display:none}}
-.mnav a{color:var(--mute);font-size:.88rem;font-weight:500}
-.mnav a:hover{color:var(--ink);text-decoration:none}
-
-/* ---- hero ---- */
-.hero{padding-top:clamp(56px,9vw,104px)}
+/* ===== hero ===== */
+.hero{padding-top:clamp(52px,8vw,92px)}
 .htop{display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:clamp(28px,5vw,64px);align-items:start}
-.kicker{font-family:var(--mono);font-size:.8rem;color:var(--blue);margin-bottom:22px;letter-spacing:.01em}
-h1{font-size:clamp(2.9rem,8.4vw,5.6rem);font-weight:700;letter-spacing:-.038em;margin-bottom:18px}
-.role{font-size:clamp(1.05rem,2.5vw,1.4rem);color:var(--ink);font-weight:500;letter-spacing:-.016em;margin-bottom:24px;max-width:21ch}
-.lede{max-width:56ch;font-size:1.08rem}
+.kicker{font-family:var(--mono);font-size:.8rem;color:var(--accent);margin-bottom:20px}
+h1{font-size:clamp(2.8rem,8vw,5.3rem);font-weight:700;letter-spacing:-.038em;margin-bottom:16px}
+.role-line{font-size:clamp(1.05rem,2.4vw,1.38rem);color:var(--head);font-weight:500;letter-spacing:-.016em;margin-bottom:22px;max-width:23ch}
+.lede{max-width:58ch;font-size:1.06rem}
 .shot{position:relative}
-.shot img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;filter:saturate(.96)}
-.shot::after{content:"";position:absolute;inset:0;border:1px solid var(--rule);pointer-events:none}
-.shot span{position:absolute;left:0;top:calc(100% + 9px);font-family:var(--mono);font-size:.7rem;color:var(--mute)}
+.shot img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover}
+.shot::after{content:"";position:absolute;inset:0;border:1px solid var(--line);pointer-events:none}
+.shot span{position:absolute;left:0;top:calc(100% + 9px);font-family:var(--mono);font-size:.7rem;color:var(--dim)}
 
-/* ---- chromatogram ---- */
-.trace{margin:clamp(34px,4.5vw,56px) 0 0;position:relative}
+/* ===== chromatogram ===== */
+.trace{margin-top:clamp(32px,4.5vw,54px)}
 .trace svg{width:100%;height:auto;display:block;overflow:visible}
-.tpath{fill:none;stroke:var(--blue);stroke-width:1.6;stroke-linejoin:round}
-.tbase{stroke:var(--rule);stroke-width:1}
-.ttick{stroke:var(--rule);stroke-width:1}
-.tlab{font-family:var(--mono);font-size:9.6px;fill:var(--ink);opacity:0}
-.tlead{stroke:var(--rule);stroke-width:1;opacity:0}
+.tpath{fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linejoin:round}
+.tbase,.ttick,.tlead{stroke:var(--line);stroke-width:1}
+.tlab{font-family:var(--mono);font-size:11.4px;fill:var(--head);opacity:0}
+.tlead{opacity:0}
 .tlead.in,.tlab.in{animation:pop .45s ease-out forwards}
-.tnum{font-family:var(--mono);font-size:8.2px;fill:var(--mute)}
+.tnum{font-family:var(--mono);font-size:8.2px;fill:var(--dim)}
 @keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
-.tcap{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-family:var(--mono);font-size:.72rem;color:var(--mute);flex-wrap:wrap}
+.tcap{display:flex;justify-content:space-between;gap:16px;margin-top:10px;font-family:var(--mono);font-size:.72rem;color:var(--dim);flex-wrap:wrap}
 
-/* ---- sections ---- */
-.sec{padding-top:clamp(66px,9vw,112px);padding-bottom:clamp(66px,9vw,112px);border-top:1px solid var(--rule2)}
-.sec:first-of-type{border-top:0}
-.lab{font-family:var(--mono);font-size:.78rem;color:var(--blue);margin-bottom:14px}
-h2{font-size:clamp(1.7rem,4vw,2.5rem);letter-spacing:-.03em;margin-bottom:16px}
-.intro{max-width:62ch;margin-bottom:46px}
+/* ===== sections ===== */
+.sec{padding-top:clamp(62px,8vw,104px);padding-bottom:clamp(62px,8vw,104px);border-top:1px solid var(--line2)}
+.lab{font-family:var(--mono);font-size:.78rem;color:var(--accent);margin-bottom:13px}
+h2{font-size:clamp(1.65rem,3.8vw,2.4rem);letter-spacing:-.03em;margin-bottom:15px}
+.intro{max-width:64ch;margin-bottom:42px}
+h3{font-size:1.12rem;letter-spacing:-.02em}
 
-/* ---- certificate block ---- */
-.coa{border:1px solid var(--rule);background:var(--surface)}
-.coa-h{display:flex;justify-content:space-between;gap:14px;padding:13px 20px;border-bottom:1px solid var(--rule);font-family:var(--mono);font-size:.74rem;color:var(--mute);flex-wrap:wrap}
-.coa table{width:100%;border-collapse:collapse}
-.coa td{padding:13px 20px;border-bottom:1px solid var(--rule2);vertical-align:baseline;font-size:.94rem}
-.coa tr:last-child td{border-bottom:0}
-.coa td:first-child{color:var(--ink);font-weight:500;width:33%}
-.coa td:last-child{font-family:var(--mono);font-size:.86rem;color:var(--blue);text-align:right;white-space:nowrap;width:18%}
-@media(max-width:620px){
-.coa td{display:block;border:0;padding:3px 18px}
-.coa td:first-child{padding-top:15px;width:auto}
-.coa td:last-child{text-align:left;padding-bottom:15px;width:auto;border-bottom:1px solid var(--rule2)}
-.coa tr:last-child td:last-child{border-bottom:0}
-}
-
-/* ---- prose ---- */
 .prose{max-width:66ch}
-.prose p{margin-bottom:20px}
+.prose p{margin-bottom:19px}
 .prose p:last-child{margin-bottom:0}
 
-/* ---- method index ---- */
-.idx{border-top:1px solid var(--rule)}
-.row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto;gap:clamp(14px,3vw,40px);align-items:baseline;padding:22px 0 22px 16px;border-bottom:1px solid var(--rule2);border-left:2px solid transparent;transition:border-left-color .18s,background .18s,padding-left .18s}
-.row:hover,.row:focus-within{border-left-color:var(--blue);background:var(--surface);padding-left:22px}
-.row h3{font-family:var(--mono);font-size:.93rem;font-weight:500;letter-spacing:-.005em}
-.row h3 a{color:var(--ink)}
-.row h3 a:hover{color:var(--blue)}
-.row p{font-size:.93rem;color:var(--mute);line-height:1.56}
-.stack{font-family:var(--mono);font-size:.74rem;color:var(--mute);white-space:nowrap}
-@media(max-width:760px){
+/* ===== programmes ===== */
+.prog{display:grid;gap:30px}
+.pg{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:clamp(14px,3vw,36px);align-items:baseline}
+.pg .when{font-family:var(--mono);font-size:.78rem;color:var(--ochre);padding-top:5px}
+.pg h3{margin-bottom:8px}
+.pg p{max-width:64ch;font-size:.96rem}
+@media(max-width:700px){.pg{grid-template-columns:1fr;gap:6px}}
+
+/* ===== card grids ===== */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:16px}
+.grid.two{grid-template-columns:repeat(auto-fit,minmax(360px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:5px;padding:24px 22px;transition:border-color .18s,transform .18s,box-shadow .18s}
+.card:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--shadow)}
+.card h3{font-size:1.03rem;margin-bottom:9px}
+.card p{font-size:.9rem;color:var(--dim);line-height:1.58}
+.card .meta{font-family:var(--mono);font-size:.72rem;color:var(--accent);margin-bottom:11px;display:block}
+
+/* ===== chips ===== */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+.chip{font-family:var(--mono);font-size:.715rem;background:var(--bg2);border:1px solid var(--line);color:var(--text);padding:3px 9px;border-radius:3px}
+
+/* ===== skills ===== */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(310px,1fr));gap:26px 38px}
+.sk{border-top:1px solid var(--line);padding-top:18px}
+.sk h3{font-size:1rem;margin-bottom:12px}
+.sk ul{list-style:none}
+.sk li{font-size:.9rem;color:var(--text);padding:4px 0 4px 15px;position:relative;line-height:1.5}
+.sk li::before{content:"";position:absolute;left:0;top:12px;width:5px;height:1px;background:var(--accent)}
+
+/* ===== projects index ===== */
+.idx{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr) auto;gap:clamp(14px,3vw,40px);align-items:baseline;padding:21px 0 21px 16px;border-bottom:1px solid var(--line2);border-left:2px solid transparent;transition:border-left-color .18s,background .18s,padding-left .18s}
+.row:hover,.row:focus-within{border-left-color:var(--accent);background:var(--surface);padding-left:22px}
+.row h3{font-family:var(--mono);font-size:.92rem;font-weight:500;letter-spacing:-.005em}
+.row h3 a{color:var(--head)}
+.row h3 a:hover{color:var(--accent)}
+.row p{font-size:.91rem;color:var(--dim);line-height:1.55}
+.stack{font-family:var(--mono);font-size:.73rem;color:var(--dim);white-space:nowrap}
+@media(max-width:780px){
 .row{grid-template-columns:1fr;gap:7px;padding-left:14px}
 .row:hover,.row:focus-within{padding-left:18px}
 .stack{order:3}
 }
 
-/* ---- programmes ---- */
-.prog{display:grid;gap:34px}
-.pg{display:grid;grid-template-columns:7.5rem minmax(0,1fr);gap:clamp(14px,3vw,36px);align-items:baseline}
-.pg .when{font-family:var(--mono);font-size:.78rem;color:var(--ochre);padding-top:5px}
-.pg h3{font-size:1.18rem;margin-bottom:9px;letter-spacing:-.022em}
-.pg p{max-width:62ch;font-size:.97rem}
-@media(max-width:700px){.pg{grid-template-columns:1fr;gap:6px}}
+/* ===== experience ===== */
+.xp{display:grid;gap:0}
+.job{border-top:1px solid var(--line);padding:26px 0}
+.job:last-child{border-bottom:1px solid var(--line)}
+.job-h{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:5px}
+.job h3{font-size:1.08rem}
+.job .when{font-family:var(--mono);font-size:.78rem;color:var(--ochre);white-space:nowrap}
+.job .where{font-size:.92rem;color:var(--dim);margin-bottom:14px}
+.job ul{list-style:none;display:grid;gap:7px}
+.job li{font-size:.925rem;padding-left:17px;position:relative;line-height:1.56;max-width:78ch}
+.job li::before{content:"";position:absolute;left:0;top:11px;width:7px;height:1px;background:var(--accent)}
 
-/* ---- career ---- */
-.cv{border-top:1px solid var(--rule)}
-.cv-r{display:grid;grid-template-columns:7.5rem minmax(0,1fr) auto;gap:clamp(14px,3vw,36px);align-items:baseline;padding:17px 0;border-bottom:1px solid var(--rule2)}
-.cv-r .when{font-family:var(--mono);font-size:.79rem;color:var(--mute)}
-.cv-r h3{font-size:1rem;font-weight:600;letter-spacing:-.015em}
-.cv-r .where{font-size:.9rem;color:var(--mute)}
-@media(max-width:700px){.cv-r{grid-template-columns:1fr;gap:3px}.cv-r .where{order:3}}
+/* ===== certifications ===== */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(262px,1fr));gap:0 clamp(20px,4vw,44px)}
+.certs div{padding:13px 0;border-bottom:1px solid var(--line2)}
+.certs b{display:block;color:var(--head);font-weight:500;font-size:.93rem}
+.certs span{font-family:var(--mono);font-size:.755rem;color:var(--dim)}
 
-.qual{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:0 clamp(20px,4vw,46px);margin-top:44px;padding-top:28px;border-top:1px solid var(--rule)}
-.qual div{padding:11px 0;border-bottom:1px solid var(--rule2)}
-.qual b{display:block;color:var(--ink);font-weight:500;font-size:.93rem}
-.qual span{font-family:var(--mono);font-size:.76rem;color:var(--mute)}
+/* ===== pending ===== */
+.todo{border:1px dashed var(--ochre);background:var(--accent-soft);padding:19px 22px;max-width:64ch;border-radius:4px;margin-top:30px}
+.todo p{font-size:.92rem;color:var(--text)}
+.todo b{font-family:var(--mono);font-size:.75rem;color:var(--ochre);display:block;margin-bottom:6px;font-weight:500}
 
-/* ---- pending ---- */
-.todo{border:1px dashed var(--ochre);background:#fdf8ee;padding:20px 22px;max-width:62ch}
-.todo p{font-size:.93rem;color:#6d4c0d}
-.todo b{font-family:var(--mono);font-size:.76rem;color:var(--ochre);display:block;margin-bottom:6px;font-weight:500}
+/* ===== contact ===== */
+.end{background:var(--bg2);border-top:1px solid var(--line);padding-top:clamp(58px,7vw,88px);padding-bottom:34px}
+.end h2{max-width:18ch}
+.reach{display:grid;grid-template-columns:repeat(auto-fit,minmax(192px,1fr));gap:24px;padding-top:32px;border-top:1px solid var(--line)}
+.reach b{display:block;font-family:var(--mono);font-size:.73rem;color:var(--dim);font-weight:400;margin-bottom:7px}
+.reach p{font-size:.94rem;line-height:1.8;color:var(--head)}
+.colophon{margin-top:42px;padding-top:19px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--dim);display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
 
-/* ---- contact ---- */
-.end{background:var(--ink);color:#9eb1c6;padding:clamp(60px,8vw,96px) 0 34px;margin-top:clamp(66px,9vw,112px)}
-.end h2{color:#fff;max-width:17ch}
-.end .intro{color:#9eb1c6}
-.end a{color:#fff;border-bottom:1px solid rgba(255,255,255,.3)}
-.end a:hover{text-decoration:none;border-bottom-color:#fff}
-.reach{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:26px;padding-top:34px;border-top:1px solid #243750}
-.reach b{display:block;font-family:var(--mono);font-size:.74rem;color:#6e85a0;font-weight:400;margin-bottom:8px}
-.reach p{font-size:.95rem;line-height:1.85}
-.colophon{margin-top:46px;padding-top:20px;border-top:1px solid #243750;font-family:var(--mono);font-size:.72rem;color:#5e7490;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+/* ===== scroll to top ===== */
+.top{position:fixed;right:clamp(16px,3vw,32px);bottom:clamp(16px,3vw,32px);z-index:50;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--head);cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow);opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .25s,transform .25s,visibility .25s,border-color .18s}
+.top.show{opacity:1;visibility:visible;transform:none}
+.top:hover{border-color:var(--accent);color:var(--accent)}
+.top svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
 @media(max-width:560px){
-.htop{grid-template-columns:1fr;gap:26px}
-.shot{width:132px}
+.htop{grid-template-columns:1fr;gap:24px}
+.shot{width:130px}
 .shot span{position:static;display:block;margin-top:8px}
-h1{font-size:clamp(2.6rem,12vw,3.4rem)}
-.role{max-width:none}
+h1{font-size:clamp(2.5rem,12vw,3.3rem)}
+.role-line{max-width:none}
 .tlab,.tlead{display:none}
 .tnum{font-size:13px}
 .trace svg{min-height:120px}
+.sig{font-size:.92rem}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<div class="axis" id="axis" aria-hidden="true"></div>
-
 <header class="mast">
 <div class="shell">
 <span class="sig">Paul Gikonda</span>
-<nav class="mnav">
-<a href="#work">Work</a><a href="#code">Code</a><a href="#research">Research</a><a href="#career">Career</a><a href="#contact">Contact</a>
+<nav class="mnav" id="mnav">
+<a href="#research">Research</a><a href="#ai">AI evaluation</a><a href="#roles">Roles</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#certifications">Certifications</a><a href="#contact">Contact</a>
 </nav>
+<button class="tog" id="tog" aria-label="Switch to light theme" title="Switch theme">
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.4v2.3M12 19.3v2.3M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.3M19.3 12h2.3M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14.3A8.6 8.6 0 019.7 3.5a8.6 8.6 0 1010.8 10.8z"/></svg>
+</button>
 </div>
 </header>
 
@@ -181,12 +210,12 @@ h1{font-size:clamp(2.6rem,12vw,3.4rem)}
 <div>
 <p class="kicker">PhD organic chemistry, University of Nairobi</p>
 <h1>Paul Gikonda</h1>
-<p class="role">I design antimalarial compounds, and I test medicines for quality.</p>
+<p class="role-line">I design antimalarial compounds, and I test medicines for quality.</p>
 <p class="lede">Twenty-five years between the synthesis bench, the QC laboratory and the lecture hall — six of them in GMP pharmaceutical manufacturing, the rest in drug-discovery research and teaching at three Kenyan universities.</p>
 </div>
 <figure class="shot">
 <!-- Served from the GitHub avatar so the page needs no extra file.
-     To use a local copy instead, upload paul-gikonda.jpg here and change the src below. -->
+     To use a local copy, upload paul-gikonda.jpg here and change the src below. -->
 <img src="https://avatars.githubusercontent.com/u/373619897?size=460" alt="Paul Gikonda">
 <span>Thika, Kenya</span>
 </figure>
@@ -202,44 +231,150 @@ h1{font-size:clamp(2.6rem,12vw,3.4rem)}
 
 <main>
 
-<section class="sec shell" id="work">
-<p class="lab">What I do</p>
-<h2>Six things I am good at, and the evidence</h2>
-<p class="intro">Every claim below is backed by work that exists — a thesis, a validated method in routine use, a running research programme or a repository you can read.</p>
+<section class="sec shell" id="research">
+<p class="lab">Research</p>
+<h2>Three programmes, all running</h2>
+<p class="intro">Each one came out of a question I could not answer from the literature, and each now carries postgraduate students.</p>
+<div class="prog">
 
-<div class="coa">
-<div class="coa-h"><span>Competency summary</span><span>dr-paulgikonda</span></div>
-<table>
-<tr><td>Organic synthesis</td><td>Multi-step routes, reaction optimisation, SAR and lead optimisation. Built and purified a benzoheterocyclic 4-aminoquinoline series for antimalarial testing.</td><td>PhD</td></tr>
-<tr><td>Method validation</td><td>HPLC, UHPLC and GC method development validated to ICH Q2 — linearity, accuracy, precision, LOD/LOQ and robustness.</td><td>R&sup2; &gt; 0.99</td></tr>
-<tr><td>Spectroscopy</td><td>Structure confirmation by &sup1;H and &sup1;&sup3;C NMR, mass spectrometry, FTIR and UV-Vis; TEM and XRD for nanomaterials.</td><td>Daily use</td></tr>
-<tr><td>Computational chemistry</td><td>QSAR models from 2D and 3D descriptors, validated against external test sets, plus molecular docking and ADME prediction.</td><td>MSc, PhD</td></tr>
-<tr><td>Quality systems</td><td>GMP and GLP practice, ISO/IEC 17025, BP and USP specifications, content uniformity and out-of-specification investigation.</td><td>6 years</td></tr>
-<tr><td>Teaching</td><td>Undergraduate and postgraduate lecturing, BSc to PhD supervision, curriculum review and laboratory manual design.</td><td>11 years</td></tr>
-</table>
+<div class="pg">
+<div class="when">2025 &ndash; now</div>
+<div>
+<h3>Silver nanoparticles from Kenyan plant extracts</h3>
+<p>A one-pot aqueous route that uses local plant extracts as both reducing and capping agent, so the synthesis needs no added surfactant and makes little waste. Temperature, extract-to-silver ratio and reaction time are optimised against surface plasmon resonance, then confirmed by FTIR, TEM and XRD, with antimicrobial screening on the products. The protocol is now used in undergraduate practicals and carries two MSc projects.</p>
+</div>
+</div>
+
+<div class="pg">
+<div class="when">2020 &ndash; now</div>
+<div>
+<h3>Are the antimalarials in Kenyan pharmacies what they claim to be?</h3>
+<p>Antimalarials and other essential medicines are bought from retail pharmacies in Nairobi, Kisumu, Nakuru and Meru, then assayed by validated HPLC with content uniformity testing against BP and USP limits. What the sampling finds goes straight back into what I teach about regulatory compliance and the public-health cost of substandard medicines.</p>
+</div>
+</div>
+
+<div class="pg">
+<div class="when">2018 &ndash; now</div>
+<div>
+<h3>Phytochemistry of plants used against malaria</h3>
+<p>Plants used in traditional medicine are extracted sequentially with hexane, dichloromethane and methanol, screened for alkaloids, flavonoids, tannins and saponins, then fractionated by column chromatography with TLC monitoring until the active fraction is isolated. Several have shown activity in antiplasmodial and antimicrobial assays.</p>
+</div>
+</div>
+
+</div>
+<div class="todo">
+<b>Publications — not yet added</b>
+<p>Peer-reviewed papers, conference presentations, ORCID and Google Scholar belong here.</p>
 </div>
 </section>
 
-<section class="sec shell">
-<p class="lab">Background</p>
-<h2>Bench, bay and lecture hall</h2>
-<div class="prose">
-<p>My doctoral work took a series of benzoheterocyclic 4-aminoquinolines the whole way from computational design to live parasites. QSAR models and molecular docking chose the targets, multi-step synthesis built them, NMR, MS and IR confirmed them, and antiplasmodial assays and mouse models found the potent ones.</p>
-<p>Before that I spent six years on the floor of a GMP pharmaceutical plant in Kikuyu, testing raw materials and finished products against BP and USP specifications, helping develop and validate an HPLC assay that went into routine quality control, and working out-of-specification investigations alongside senior chemists. That is where I learned that designing a molecule and defending a result are different skills, and that the second one is rarer.</p>
-<p>I now teach at Mount Kenya University, supervise BSc, MSc and PhD students, and run three research programmes: green synthesis of silver nanoparticles from Kenyan plant extracts, post-market quality surveillance of antimalarial medicines, and the phytochemistry of plants used in traditional medicine.</p>
-<p>The code below is the working tooling behind that research. I wrote it to be read and checked, not just to run once.</p>
+<section class="sec shell" id="ai">
+<p class="lab">AI evaluation</p>
+<h2>Chemistry domains I can evaluate AI in</h2>
+<p class="intro">Frontier models are now good enough at chemistry that only a working chemist can mark their homework. These are the areas where I can write problems, judge answers, and say precisely why a plausible-looking one is wrong.</p>
+<div class="grid">
+
+<div class="card">
+<span class="meta">Reaction chemistry</span>
+<h3>Mechanism and synthesis</h3>
+<p>Arrow-pushing, stereochemical outcome, protecting-group strategy and multi-step route design. I can tell a route that works from one that only reads well.</p>
+<div class="chips"><span class="chip">retrosynthesis</span><span class="chip">mechanism</span><span class="chip">stereochemistry</span></div>
+</div>
+
+<div class="card">
+<span class="meta">Structure elucidation</span>
+<h3>Spectra to structure</h3>
+<p>Assigning ¹H and ¹³C NMR, mass fragmentation, IR bands and UV maxima to a proposed structure, and catching the assignments that cannot be right.</p>
+<div class="chips"><span class="chip">NMR</span><span class="chip">MS</span><span class="chip">FTIR</span><span class="chip">UV-Vis</span></div>
+</div>
+
+<div class="card">
+<span class="meta">Drug discovery</span>
+<h3>Medicinal chemistry judgment</h3>
+<p>SAR reasoning, bioisosteric replacement, lead optimisation trade-offs and whether a proposed analogue is worth the synthesis time.</p>
+<div class="chips"><span class="chip">SAR</span><span class="chip">lead optimisation</span><span class="chip">ADME</span></div>
+</div>
+
+<div class="card">
+<span class="meta">Analytical method</span>
+<h3>Method development and validation</h3>
+<p>Whether an HPLC or GC method is fit for purpose, whether a validation protocol satisfies ICH Q2, and whether reported figures could have come from the stated experiment.</p>
+<div class="chips"><span class="chip">HPLC</span><span class="chip">ICH Q2</span><span class="chip">system suitability</span></div>
+</div>
+
+<div class="card">
+<span class="meta">Regulatory</span>
+<h3>Pharmaceutical quality and compliance</h3>
+<p>GMP and GLP practice, BP and USP monographs, out-of-specification investigation, and the difference between a defensible decision and a convenient one.</p>
+<div class="chips"><span class="chip">GMP</span><span class="chip">BP/USP</span><span class="chip">ISO 17025</span><span class="chip">OOS</span></div>
+</div>
+
+<div class="card">
+<span class="meta">Computational</span>
+<h3>Cheminformatics and modelling</h3>
+<p>QSAR model validity, applicability domain, docking pose plausibility and the statistical claims that modelling papers make about their own predictions.</p>
+<div class="chips"><span class="chip">QSAR</span><span class="chip">docking</span><span class="chip">RDKit</span><span class="chip">SMILES</span></div>
+</div>
+
+<div class="card">
+<span class="meta">Natural products</span>
+<h3>Phytochemistry and bioassay</h3>
+<p>Extraction and fractionation logic, phytochemical screening, dose–response fitting, and whether a reported IC₅₀ is supported by the assay described.</p>
+<div class="chips"><span class="chip">extraction</span><span class="chip">IC₅₀</span><span class="chip">antiplasmodial</span></div>
+</div>
+
+<div class="card">
+<span class="meta">Scientific writing</span>
+<h3>Review and rubric design</h3>
+<p>Peer review, examination moderation and rubric writing across twenty-five years — which is the same skill as grading a model's answer consistently and explaining the mark.</p>
+<div class="chips"><span class="chip">peer review</span><span class="chip">rubrics</span><span class="chip">benchmark items</span></div>
+</div>
+
 </div>
 </section>
 
-<section class="sec shell" id="code">
-<p class="lab">Open source</p>
+<section class="sec shell" id="roles">
+<p class="lab">Roles</p>
+<h2>Where this experience fits</h2>
+<p class="intro">The same twenty-five years reads differently depending on the opening. These are the four shapes it takes.</p>
+<div class="grid two">
+
+<div class="card">
+<span class="meta">Academia</span>
+<h3>Senior Lecturer, Associate Professor</h3>
+<p>Undergraduate and postgraduate teaching across organic, analytical and medicinal chemistry, BSc to PhD supervision, curriculum review, laboratory design and departmental grant leadership.</p>
+</div>
+
+<div class="card">
+<span class="meta">Industry</span>
+<h3>QC and QA, analytical development</h3>
+<p>Pharmacopoeial testing, method development and ICH validation, out-of-specification investigation, GMP and GLP documentation, internal audit and ISO/IEC 17025 quality systems.</p>
+</div>
+
+<div class="card">
+<span class="meta">Research</span>
+<h3>Medicinal and computational chemist</h3>
+<p>Target selection through QSAR and docking, multi-step synthesis, structural confirmation, and SAR built from in vitro and in vivo results — the full arc, run end to end before.</p>
+</div>
+
+<div class="card">
+<span class="meta">AI</span>
+<h3>Chemistry domain expert</h3>
+<p>Writing and grading expert-level chemistry problems, red-teaming model reasoning, designing rubrics and evaluating scientific claims for AI research teams.</p>
+</div>
+
+</div>
+</section>
+
+<section class="sec shell" id="projects">
+<p class="lab">Projects</p>
 <h2>Ten tools, covering the whole arc</h2>
-<p class="intro">From choosing a molecule to signing off a batch. Each repository is documented, tested and runnable on example data.</p>
+<p class="intro">From choosing a molecule to signing off a batch. Each repository is documented and runnable on example data.</p>
 <div class="idx">
 
 <article class="row">
 <h3><a href="https://github.com/dr-paulgikonda/qsar-toolkit">qsar-toolkit</a></h3>
-<p>Descriptor calculation, feature selection and model building, with the validation that decides whether a QSAR model means anything: internal and external R&sup2;, Y-randomisation and an applicability domain.</p>
+<p>Descriptor calculation, feature selection and model building, with the validation that decides whether a QSAR model means anything: internal and external R², Y-randomisation and an applicability domain.</p>
 <span class="stack">Python</span>
 </article>
 
@@ -287,7 +422,7 @@ h1{font-size:clamp(2.6rem,12vw,3.4rem)}
 
 <article class="row">
 <h3><a href="https://github.com/dr-paulgikonda/bioassay-analysis">bioassay-analysis</a></h3>
-<p>Dose–response analysis for antiplasmodial and antimicrobial screening: four-parameter logistic fits, IC&#8325;&#8320; with confidence intervals, plate quality by Z&prime;, and selectivity indices.</p>
+<p>Dose–response analysis for antiplasmodial and antimicrobial screening: four-parameter logistic fits, IC₅₀ with confidence intervals, plate quality by Z′, and selectivity indices.</p>
 <span class="stack">Python, R</span>
 </article>
 
@@ -300,65 +435,213 @@ h1{font-size:clamp(2.6rem,12vw,3.4rem)}
 </div>
 </section>
 
-<section class="sec shell" id="research">
-<p class="lab">Research</p>
-<h2>Three programmes, all running</h2>
-<div class="prog">
-
-<div class="pg">
-<div class="when">2025 &ndash; now</div>
-<div>
-<h3>Silver nanoparticles from Kenyan plant extracts</h3>
-<p>A one-pot aqueous route that uses local plant extracts as both reducing and capping agent, so the synthesis needs no added surfactant and makes little waste. Temperature, extract-to-silver ratio and reaction time are optimised against surface plasmon resonance, then confirmed by FTIR, TEM and XRD. The protocol is now used in undergraduate practicals.</p>
-</div>
-</div>
-
-<div class="pg">
-<div class="when">2020 &ndash; now</div>
-<div>
-<h3>Are the antimalarials in Kenyan pharmacies what they claim to be?</h3>
-<p>Antimalarials and other essential medicines are bought from retail pharmacies in Nairobi, Kisumu, Nakuru and Meru, then assayed by validated HPLC with content uniformity testing against BP and USP limits. What the sampling finds goes straight back into what I teach about regulatory compliance and substandard medicines.</p>
-</div>
-</div>
-
-<div class="pg">
-<div class="when">2018 &ndash; now</div>
-<div>
-<h3>Phytochemistry of plants used against malaria</h3>
-<p>Plants used in traditional medicine are extracted sequentially with hexane, dichloromethane and methanol, screened for alkaloids, flavonoids, tannins and saponins, then fractionated by column chromatography with TLC monitoring until the active fraction is isolated. Several have shown activity in antimalarial and antimicrobial assays.</p>
-</div>
-</div>
-
-</div>
-</section>
-
-<section class="sec shell">
-<p class="lab">Publications</p>
-<h2>Papers and conference presentations</h2>
-<div class="todo">
-<b>Not yet added</b>
-<p>Peer-reviewed publications, conference presentations, ORCID and Google Scholar belong here.</p>
-</div>
-</section>
-
-<section class="sec shell" id="career">
-<p class="lab">Career</p>
+<section class="sec shell" id="experience">
+<p class="lab">Experience</p>
 <h2>Twenty-five years</h2>
-<div class="cv">
-<div class="cv-r"><div class="when">2025 &ndash; now</div><h3>Senior Lecturer</h3><div class="where">Mount Kenya University</div></div>
-<div class="cv-r"><div class="when">2018 &ndash; 2025</div><h3>Lecturer</h3><div class="where">Mount Kenya University</div></div>
-<div class="cv-r"><div class="when">2015 &ndash; 2018</div><h3>Lecturer</h3><div class="where">Kenyatta University</div></div>
-<div class="cv-r"><div class="when">2011 &ndash; 2015</div><h3>Doctoral Researcher</h3><div class="where">University of Nairobi</div></div>
-<div class="cv-r"><div class="when">2007 &ndash; 2011</div><h3>Research Assistant</h3><div class="where">Kenyatta University</div></div>
-<div class="cv-r"><div class="when">2001 &ndash; 2007</div><h3>Laboratory Technologist and Chemical Analyst</h3><div class="where">Universal Corporation Ltd</div></div>
+<div class="xp">
+
+<div class="job">
+<div class="job-h"><h3>Senior Lecturer</h3><span class="when">2025 &ndash; now</span></div>
+<div class="where">Department of Chemistry, Mount Kenya University, Thika</div>
+<ul>
+<li>Lead undergraduate and postgraduate teaching in structure and reactivity, organic synthesis, spectroscopy and medicinal chemistry.</li>
+<li>Supervise MSc and PhD research across organic synthesis, medicinal chemistry and green chemistry.</li>
+<li>Drive the departmental research agenda and lead grant proposals; chair the research seminar series.</li>
+<li>Serve on the curriculum review and postgraduate admissions committees.</li>
+<li>Mentor junior lecturers and tutorial fellows through teaching and publication.</li>
+<li>Coordinate laboratory safety and quality assurance across the department.</li>
+</ul>
 </div>
-<div class="qual">
+
+<div class="job">
+<div class="job-h"><h3>Lecturer</h3><span class="when">2018 &ndash; 2025</span></div>
+<div class="where">Department of Chemistry, Mount Kenya University, Thika</div>
+<ul>
+<li>Taught organic chemistry, analytical chemistry and spectroscopy to classes of 60 to 120 students.</li>
+<li>Rewrote the second-year organic chemistry laboratory manual, introducing greener protocols and new spectroscopy exercises.</li>
+<li>Supervised four to six BSc final-year projects a year and trained MSc students in synthetic technique and spectral interpretation.</li>
+<li>Started the antimalarial phytochemistry and post-market medicine quality programmes, both still running.</li>
+<li>Advised more than 25 students and contributed to departmental curriculum review.</li>
+<li>Set and moderated examinations across the organic and analytical syllabus.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="job-h"><h3>Lecturer</h3><span class="when">2015 &ndash; 2018</span></div>
+<div class="where">Department of Chemistry, Kenyatta University, Nairobi</div>
+<ul>
+<li>Taught undergraduate organic chemistry and coordinated the laboratory practical programme.</li>
+<li>Supervised undergraduate research projects and co-supervised MSc candidates.</li>
+<li>Developed course materials and examination papers for the organic chemistry sequence.</li>
+<li>Took part in departmental seminars and peer review of teaching.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="job-h"><h3>Doctoral Researcher</h3><span class="when">2011 &ndash; 2015</span></div>
+<div class="where">Department of Chemistry, University of Nairobi</div>
+<ul>
+<li>Designed benzoheterocyclic 4-aminoquinoline analogues as antimalarial leads, using QSAR modelling and molecular docking to choose synthetic targets.</li>
+<li>Synthesised the series by multi-step routes and purified products by column chromatography and recrystallisation.</li>
+<li>Confirmed every structure by ¹H and ¹³C NMR, mass spectrometry and infrared spectroscopy.</li>
+<li>Established structure–activity relationships from in vitro antiplasmodial assays and in vivo mouse models.</li>
+<li>Published the results in a peer-reviewed journal and presented at national and international conferences.</li>
+<li>Mentored MSc and BSc students in laboratory technique and data handling.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="job-h"><h3>Research Assistant</h3><span class="when">2007 &ndash; 2011</span></div>
+<div class="where">Department of Chemistry, Kenyatta University, Nairobi</div>
+<ul>
+<li>Supported postgraduate research in organic synthesis and QSAR modelling, from experimental set-up and reagent preparation to data analysis.</li>
+<li>Operated, calibrated and troubleshot GC-MS, HPLC, FTIR, UV-Vis and rotary evaporation equipment.</li>
+<li>Compiled datasets, literature reviews and manuscript drafts for the group.</li>
+<li>Trained undergraduates in basic synthesis, purification and instrumental analysis.</li>
+</ul>
+</div>
+
+<div class="job">
+<div class="job-h"><h3>Laboratory Technologist and Chemical Analyst</h3><span class="when">2001 &ndash; 2007</span></div>
+<div class="where">Universal Corporation Ltd, Kikuyu</div>
+<ul>
+<li>Tested raw materials and finished pharmaceutical products against BP and USP specifications using HPLC, UHPLC, GC, FTIR and Raman spectroscopy.</li>
+<li>Helped develop an HPLC assay for an active ingredient in finished formulations, optimising column, mobile phase and liquid–liquid extraction.</li>
+<li>Validated that method to ICH guidelines for linearity, accuracy, precision, LOD/LOQ and robustness, reaching R² above 0.99 and 98 to 102 per cent recovery; it was adopted for routine quality control.</li>
+<li>Investigated out-of-specification results alongside senior chemists and documented the conclusions.</li>
+<li>Maintained GLP and GMP compliant records, reference standards, reagent inventory and equipment logs.</li>
+<li>Took part in inter-laboratory comparisons and internal quality audits.</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+<section class="sec shell" id="skills">
+<p class="lab">Skills</p>
+<h2>By subject</h2>
+<p class="intro">Everything below is something I have done in a laboratory, a lecture theatre or a repository — not something I have only read about.</p>
+<div class="skills">
+
+<div class="sk"><h3>Organic chemistry</h3><ul>
+<li>Multi-step synthesis and route design</li>
+<li>Reaction optimisation and scale-up from milligram to gram</li>
+<li>Reaction mechanism and stereochemical control</li>
+<li>Heterocyclic and benzoheterocyclic chemistry</li>
+<li>Protecting-group strategy</li>
+<li>Column chromatography, recrystallisation and distillation</li>
+<li>TLC reaction monitoring</li>
+<li>Green chemistry and solvent reduction</li>
+</ul></div>
+
+<div class="sk"><h3>Medicinal chemistry</h3><ul>
+<li>Rational drug design and target selection</li>
+<li>Structure–activity relationship studies</li>
+<li>Lead identification and optimisation</li>
+<li>4-aminoquinoline antimalarial chemistry</li>
+<li>Bioisosteric replacement</li>
+<li>Pharmacophore reasoning</li>
+<li>In vitro and in vivo evaluation design</li>
+</ul></div>
+
+<div class="sk"><h3>Analytical chemistry</h3><ul>
+<li>HPLC and UHPLC method development</li>
+<li>GC and GC-MS</li>
+<li>ICH Q2 validation: linearity, accuracy, precision, LOD/LOQ, robustness</li>
+<li>System suitability: resolution, tailing, theoretical plates</li>
+<li>Assay and content uniformity testing</li>
+<li>Dissolution testing and profile comparison</li>
+<li>Sample preparation and liquid–liquid extraction</li>
+<li>Measurement uncertainty</li>
+</ul></div>
+
+<div class="sk"><h3>Spectroscopy</h3><ul>
+<li>¹H and ¹³C NMR acquisition and interpretation</li>
+<li>Mass spectrometry and fragmentation analysis</li>
+<li>FTIR and functional-group assignment</li>
+<li>UV-Vis spectroscopy and Beer–Lambert quantification</li>
+<li>Raman spectroscopy</li>
+<li>Full structure elucidation from combined spectra</li>
+</ul></div>
+
+<div class="sk"><h3>Computational chemistry</h3><ul>
+<li>QSAR modelling with 2D and 3D descriptors</li>
+<li>Regression and machine-learning model building</li>
+<li>Internal and external validation, Y-randomisation</li>
+<li>Applicability domain assessment</li>
+<li>Molecular docking and pose analysis</li>
+<li>ADME and drug-likeness prediction</li>
+<li>Molecular modelling and energy minimisation</li>
+</ul></div>
+
+<div class="sk"><h3>Pharmaceutical quality</h3><ul>
+<li>Good Manufacturing Practice</li>
+<li>Good Laboratory Practice</li>
+<li>ISO/IEC 17025 laboratory quality management</li>
+<li>BP and USP monograph testing</li>
+<li>Out-of-specification investigation</li>
+<li>Internal audit and inter-laboratory comparison</li>
+<li>Post-market surveillance of medicine quality</li>
+<li>Documentation and data integrity</li>
+</ul></div>
+
+<div class="sk"><h3>Natural products</h3><ul>
+<li>Soxhlet and maceration extraction</li>
+<li>Sequential solvent fractionation</li>
+<li>Phytochemical screening for alkaloids, flavonoids, tannins and saponins</li>
+<li>Bioassay-guided fractionation</li>
+<li>Antiplasmodial and antimicrobial assays</li>
+<li>Dose–response fitting and IC₅₀ determination</li>
+</ul></div>
+
+<div class="sk"><h3>Nanomaterials</h3><ul>
+<li>Green synthesis of metal nanoparticles</li>
+<li>Surface plasmon resonance characterisation</li>
+<li>Transmission electron microscopy</li>
+<li>X-ray diffraction and Scherrer crystallite sizing</li>
+<li>Reaction-condition optimisation by designed experiment</li>
+</ul></div>
+
+<div class="sk"><h3>Research and teaching</h3><ul>
+<li>BSc, MSc and PhD supervision</li>
+<li>Curriculum review and course design</li>
+<li>Laboratory manual authoring</li>
+<li>Examination setting and moderation</li>
+<li>Grant proposal writing</li>
+<li>Manuscript preparation and peer review</li>
+<li>Conference presentation</li>
+<li>Laboratory safety and chemical handling</li>
+</ul></div>
+
+<div class="sk"><h3>Software</h3><ul>
+<li>Python for scientific computing</li>
+<li>RDKit and cheminformatics tooling</li>
+<li>ChemDraw and MestReNova</li>
+<li>AutoDock and SwissADME</li>
+<li>Gaussian and Origin</li>
+<li>LaTeX, Overleaf and Markdown</li>
+<li>Git and version control</li>
+</ul></div>
+
+</div>
+</section>
+
+<section class="sec shell" id="certifications">
+<p class="lab">Certifications</p>
+<h2>Qualifications and training</h2>
+<div class="certs">
 <div><b>PhD Chemistry, organic</b><span>University of Nairobi, 2015</span></div>
 <div><b>MSc Chemistry, organic</b><span>Kenyatta University, 2009</span></div>
 <div><b>BSc Chemistry</b><span>University of Nairobi, 2001</span></div>
-<div><b>ISO 22716 GMP Lead Auditor</b><span>The Knowledge Academy, 2021</span></div>
-<div><b>ISO/IEC 17025 laboratory quality</b><span>KEBS, 2019</span></div>
-<div><b>Method validation and uncertainty</b><span>Chrom Africa, 2005</span></div>
+<div><b>ISO 22716 GMP Lead Auditor, cosmetics</b><span>The Knowledge Academy, 2021</span></div>
+<div><b>ISO/IEC 17025 laboratory quality management</b><span>KEBS and the National Metrology Institute, 2019</span></div>
+<div><b>Supervisory skills</b><span>2019</span></div>
+<div><b>Good Manufacturing Practice</b><span>Optimal Quality Links Ltd, 2006</span></div>
+<div><b>Method validation and measurement uncertainty</b><span>Chrom Africa, 2005</span></div>
+<div><b>Environmental management systems</b><span>Chrom Africa, 2005</span></div>
+<div><b>Analytical Six Sigma and molecular measurement</b><span>Chrom Africa, 2004</span></div>
+<div><b>GLP, GMP and method validation</b><span>Chrom Africa, 2003</span></div>
+<div><b>Laboratory safety and chemical handling</b><span>NITA accredited, 2002</span></div>
 </div>
 </section>
 
@@ -366,7 +649,7 @@ h1{font-size:clamp(2.6rem,12vw,3.4rem)}
 
 <footer class="end" id="contact">
 <div class="shell">
-<p class="lab" style="color:#8aa5c4">Contact</p>
+<p class="lab">Contact</p>
 <h2>Tell me what you are working on</h2>
 <p class="intro">I take on collaboration in medicinal chemistry and pharmaceutical analysis, postgraduate supervision, consulting on method validation and quality systems, and expert work with research teams building scientific AI.</p>
 <div class="reach">
@@ -379,7 +662,31 @@ h1{font-size:clamp(2.6rem,12vw,3.4rem)}
 </div>
 </footer>
 
+<button class="top" id="top" aria-label="Back to top" title="Back to top">
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+</button>
+
 <script>
+/* ---- theme ---- */
+(function(){
+var root=document.documentElement, btn=document.getElementById('tog');
+var saved=null;
+try{saved=localStorage.getItem('theme');}catch(e){}
+if(saved==='light'||saved==='dark') root.setAttribute('data-theme',saved);
+function label(){
+  var d=root.getAttribute('data-theme')==='dark';
+  btn.setAttribute('aria-label', d?'Switch to light theme':'Switch to dark theme');
+}
+label();
+btn.addEventListener('click',function(){
+  var next=root.getAttribute('data-theme')==='dark'?'light':'dark';
+  root.setAttribute('data-theme',next);
+  try{localStorage.setItem('theme',next);}catch(e){}
+  label();
+});
+})();
+
+/* ---- chromatogram ---- */
 (function(){
 var NS='http://www.w3.org/2000/svg', g=document.getElementById('cg');
 if(!g) return;
@@ -402,9 +709,11 @@ g.appendChild(mk('line',{x1:L,y1:BASE,x2:R,y2:BASE,class:'tbase'}));
 for(var i=0;i<=10;i++){
   var x=L+(R-L)*i/10;
   g.appendChild(mk('line',{x1:x,y1:BASE,x2:x,y2:BASE+5,class:'ttick'}));
-  var tx=mk('text',{x:x,y:BASE+17,class:'tnum','text-anchor':'middle'});
-  tx.textContent=(2001+Math.round(i*2.5));
-  if(i%2===0) g.appendChild(tx);
+  if(i%2===0){
+    var tx=mk('text',{x:x,y:BASE+17,class:'tnum','text-anchor':'middle'});
+    tx.textContent=(2001+Math.round(i*2.5));
+    g.appendChild(tx);
+  }
 }
 var d='',N=760;
 for(var j=0;j<=N;j++){
@@ -414,8 +723,7 @@ for(var j=0;j<=N;j++){
     y-=pk.h*Math.exp(-0.5*z*z) + (z>0?pk.h*0.46*Math.exp(-z/3.1)*Math.exp(-0.5/(1+z)):0);
   }
   y-=Math.sin(u*61)*0.42+Math.sin(u*157)*0.26;
-  var X=L+(R-L)*u;
-  d+=(j?'L':'M')+X.toFixed(2)+' '+y.toFixed(2);
+  d+=(j?'L':'M')+(L+(R-L)*u).toFixed(2)+' '+y.toFixed(2);
 }
 var path=mk('path',{d:d,class:'tpath'});
 g.appendChild(path);
@@ -423,15 +731,13 @@ var LY=13;
 peaks.forEach(function(pk){
   if(!pk.n) return;
   var x=L+(R-L)*pk.t, apex=BASE-pk.h;
-  var ln=mk('line',{x1:x,y1:LY+6,x2:x,y2:apex-7,class:'tlead'});
-  g.appendChild(ln);
-  var t=mk('text',{x:x,y:LY,class:'tlab','text-anchor':'middle'});
-  t.textContent=pk.n;
-  g.appendChild(t);
-  pk.el=t; pk.ln=ln;
+  pk.ln=mk('line',{x1:x,y1:LY+6,x2:x,y2:apex-7,class:'tlead'});
+  g.appendChild(pk.ln);
+  pk.el=mk('text',{x:x,y:LY,class:'tlab','text-anchor':'middle'});
+  pk.el.textContent=pk.n;
+  g.appendChild(pk.el);
 });
-var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(reduce){
+if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){
   peaks.forEach(function(p){if(p.el){p.el.style.opacity=1;p.ln.style.opacity=1;}});
 }else{
   var len=path.getTotalLength();
@@ -440,32 +746,35 @@ if(reduce){
   requestAnimationFrame(function(){requestAnimationFrame(function(){path.style.strokeDashoffset=0;});});
   peaks.forEach(function(p){
     if(!p.el) return;
-    setTimeout(function(){p.el.classList.add('in');p.ln.classList.add('in');}, 300+p.t*2000);
+    setTimeout(function(){p.el.classList.add('in');p.ln.classList.add('in');p.el.style.opacity=1;p.ln.style.opacity=1;},300+p.t*2000);
   });
 }
 })();
 
+/* ---- active nav + back to top ---- */
 (function(){
-var ax=document.getElementById('axis');
-if(!ax) return;
-var secs=[].slice.call(document.querySelectorAll('.sec, .end'));
-var marks=secs.map(function(s){
-  var b=document.createElement('b'); ax.appendChild(b); return {s:s,b:b};
+var links=[].slice.call(document.querySelectorAll('#mnav a'));
+var map={};
+links.forEach(function(a){
+  var s=document.querySelector(a.getAttribute('href'));
+  if(s) map[s.id]=a;
 });
-function place(){
-  var docH=document.documentElement.scrollHeight;
-  marks.forEach(function(m){
-    m.b.style.top=(m.s.offsetTop/docH*100)+'%';
-  });
-}
-place(); window.addEventListener('resize',place);
 var io=new IntersectionObserver(function(es){
   es.forEach(function(e){
-    var m=marks.filter(function(x){return x.s===e.target;})[0];
-    if(m) m.b.classList.toggle('on', e.isIntersecting);
+    var a=map[e.target.id];
+    if(!a) return;
+    if(e.isIntersecting){ links.forEach(function(l){l.classList.remove('on');}); a.classList.add('on'); }
   });
-},{rootMargin:'-45% 0px -45% 0px'});
-secs.forEach(function(s){io.observe(s);});
+},{rootMargin:'-45% 0px -50% 0px'});
+Object.keys(map).forEach(function(id){io.observe(document.getElementById(id));});
+
+var btn=document.getElementById('top');
+function check(){ btn.classList.toggle('show', window.scrollY>420); }
+check();
+window.addEventListener('scroll',check,{passive:true});
+btn.addEventListener('click',function(){
+  window.scrollTo({top:0,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+});
 })();
 </script>
 </body></html>
